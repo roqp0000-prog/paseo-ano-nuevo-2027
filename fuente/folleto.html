@@ -32,7 +32,7 @@ h3{font-size:18.5px;line-height:1.15;font-weight:700;padding-top:2px}
 .letrero svg{width:19px;height:19px}.letrero b{display:block;font-size:16px;line-height:1.1}.letrero small{display:block;font-size:14px;line-height:1.15;color:#ffe9c4}
 .casillas{columns:2;column-gap:20px}.casillas.una{columns:1}
 .casillas li{list-style:none;display:flex;gap:9px;align-items:flex-start;break-inside:avoid;padding:3.6px 0;line-height:1.22}
-.casillas.una li{padding:3.7px 0;font-size:16px}
+.casillas.una li{padding:3px 0;font-size:16px}
 .casillas li::before{content:"";flex:none;width:15px;height:15px;border:2px solid var(--tinta2);border-radius:4px;margin-top:1px}
 .casillas.simple li::before{width:6px;height:6px;border:0;border-radius:50%;background:var(--agua);margin-top:7px}
 .apretado .paso{padding-bottom:12px}.apretado .letrero{padding-top:3px;padding-bottom:3px}.apretado .letrero{margin-top:0}.apretado h3+p+.letrero,.apretado .letrero+.letrero{margin-top:6px}.apretado .letrero+p{margin-top:4px}.apretado h3~.letrero small{display:none}.apretado h3~.letrero{padding-left:8px;gap:6px}
@@ -56,7 +56,7 @@ document.body.insertAdjacentHTML('beforeend',
 <ul class="resumen">${DIAS.map(d=>`<li><b>${d.fecha}</b>${d.titulo}</li>`).join('')}<li><a class="letrero" href="${PAGINA}">${ico('desvio')}<span><b>Página del paseo</b><small>Mapas, juegos y la lista para anotarse</small></span></a></li></ul></section>`+
 DIAS.map((d,i)=>hoja(HOR[i],[306,252,320][i],.12+.12*i,d.titulo,`${d.fecha}. Máxima ${CLIMA[i][1]}°, mínima ${CLIMA[i][2]}°.`,
  `<ol class="${d.pasos.length>5?'apretado':''}">${d.pasos.map((p,j)=>`<li class="paso"><span class="sello">${ico(ICONOS[d.id][j])}</span><div>${d.pasos.length>5&&p.l&&p.l.length===1?letrero(p.l[0],p.t):`<h3>${p.t}</h3>`}<p>${p.d}</p>${d.pasos.length>5&&p.l&&p.l.length===1?'':(p.l||[]).map(k=>letrero(k)).join('')}</div></li>`).join('')}</ol>`,d.pasos.length>5?184:190)).join('')+
-hoja('tarde',300,.6,'Para llevar','Lo que cada persona pone en su bolso.',casillas('todos','una'))+
+hoja('tarde',300,.6,'Para llevar','Lo que cada persona pone en su bolso.',casillas('todos','una'),142)+
 hoja('tarde',240,.68,'Compras','Antes de salir y en la parada del jueves.',casillas('compras','simple')+'<h3 class="grupo">En Santa Bárbara</h3>'+casillas('barbara','simple'))+
 hoja('ocaso',60,.8,'De la casa','Lo que sale de la casa.',casillas('casa','simple'),142));
 document.querySelectorAll('.hojita').forEach(h=>{Escena.pintar(h,h.dataset.hora,h.dataset.hora,0);if(h.dataset.hora==='ocaso'){h.querySelector('.cab').style.color='#fff';h.querySelector('.sol').style.background='#ffc071';h.querySelector('.sol').style.top='92px'}});
