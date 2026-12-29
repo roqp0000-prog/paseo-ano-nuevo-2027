@@ -309,7 +309,7 @@ function pintaNota() {
   if (l.marca === 'yo') n.textContent = 'Las marcas quedan guardadas en este teléfono. Cada persona lleva las suyas.';
   if (l.marca !== 'nombre') return;
   n.textContent = { vivo: 'Todos ven los nombres al momento.', conectando: 'Buscando los nombres del grupo…', local: 'Esta copia guarda los nombres solo en este teléfono.', corte: 'Sin señal: se ve lo último que llegó. Para anotarse hace falta internet.' }[enlace];
-  if (PAGINA && enlace !== 'vivo' && !PAGINA.includes(location.host || '-')) n.innerHTML = `Para anotarse con el grupo, abran <a href="${PAGINA}#lista" target="_blank" rel="noopener">la página compartida</a>.`;
+  if (PAGINA && enlace !== 'vivo' && !PAGINA.includes(location.host || '?')) n.innerHTML = `Para anotarse con el grupo, abran <a href="${PAGINA}#lista" target="_blank" rel="noopener">la página compartida</a>.`;
 }
 function pintaQuien(editar) {
   const casa = laLista().marca === 'nombre', pide = !yo || editar;

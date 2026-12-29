@@ -63,8 +63,8 @@ const DIAS = [
 ];
 
 /* Marcas compartidas de «De la casa». BASE es la dirección de la base de datos; vacía, los nombres quedan solo en el teléfono. */
-const BASE = '';
-const PAGINA = '';
+const BASE = 'https://paseo-queuco-2027-default-rtdb.firebaseio.com/paseo';
+const PAGINA = 'https://roqp0000-prog.github.io/paseo-ano-nuevo-2027/';
 
 /* La lista. Cada cosa aparece una sola vez: lo personal en «Para cada uno», lo común en el resto.
    marca: 'yo' = casilla de cada teléfono; 'nombre' = se anota quién lo lleva; sin marca = solo para leer. */
