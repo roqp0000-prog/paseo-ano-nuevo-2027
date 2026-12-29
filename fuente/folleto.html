@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es-CL"><head><meta charset="utf-8"><title>Año Nuevo en el Queuco</title>
+<style>
+/*FUENTES*/
+@page{size:108mm 192mm;margin:0}
+:root{--tinta:#10313a;--tinta2:#46656c;--linea:#c3d8d6;--papel:#f3f9f8;--agua:#0b7880;--madera:#74482a;--madera2:#643c21}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 15.5px/1.4 "Source Sans 3",sans-serif;color:var(--tinta);width:409px}
+.hojita{position:relative;width:409px;height:725.6px;overflow:hidden;break-after:page;background:linear-gradient(var(--c1),var(--c2) 46%,var(--c3) 78%)}
+.hojita:last-child{break-after:auto}
+.capa{position:absolute}.capa svg{display:block;width:100%;height:100%}
+.humo circle,.fumarola circle{opacity:.45}
+.sol{position:absolute;width:62px;height:62px;border-radius:50%;background:#fff1c4}
+.cab{position:relative;padding:26px 24px 0;color:#0c2c36;height:182px}
+h1,h2,h3,b{font-family:"National Park",sans-serif}
+h1{font-size:50px;line-height:.95;font-weight:800;letter-spacing:-.018em}
+h2{font-size:33px;line-height:1;font-weight:800;letter-spacing:-.014em}
+.sub{font-size:17px;font-weight:500;margin-top:7px}
+.cuerpo{position:absolute;left:0;right:0;top:190px;bottom:0;background:var(--papel);padding:16px 24px 18px}
+.ola{position:absolute;left:0;right:0;top:-15px;width:100%;height:16px;display:block}
+.resumen{position:relative;margin:20px 24px 0;color:#0c2c36}
+.resumen li{list-style:none;margin-bottom:9px;font-size:17px;line-height:1.25}
+.resumen b{display:block;font-size:19px;font-weight:700}
+.paso{position:relative;display:grid;grid-template-columns:40px 1fr;gap:0 13px;padding-bottom:14px;list-style:none}
+.paso::before{content:"";position:absolute;left:18.5px;top:42px;bottom:2px;border-left:3px dotted var(--linea)}
+.paso:last-child::before{display:none}
+.sello{width:40px;height:40px;border-radius:50%;background:var(--agua);color:#fff;display:grid;place-items:center}
+.sello svg{width:24px;height:24px}
+h3{font-size:18.5px;line-height:1.15;font-weight:700;padding-top:2px}
+.letrero{display:inline-flex;align-items:center;gap:8px;padding:5px 27px 5px 10px;margin:6px 6px 0 0;text-decoration:none;color:#fff3da;background:linear-gradient(var(--madera),var(--madera2));clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%)}
+.letrero svg{width:19px;height:19px}.letrero b{display:block;font-size:16px;line-height:1.1}.letrero small{display:block;font-size:14px;line-height:1.15;color:#ffe9c4}
+.casillas{columns:2;column-gap:20px}.casillas.una{columns:1}
+.casillas li{list-style:none;display:flex;gap:9px;align-items:flex-start;break-inside:avoid;padding:3.6px 0;line-height:1.22}
+.casillas.una li{padding:3.7px 0;font-size:16px}
+.casillas li::before{content:"";flex:none;width:15px;height:15px;border:2px solid var(--tinta2);border-radius:4px;margin-top:1px}
+.casillas.simple li::before{width:6px;height:6px;border:0;border-radius:50%;background:var(--agua);margin-top:7px}
+.apretado .paso{padding-bottom:12px}.apretado .letrero{padding-top:3px;padding-bottom:3px}.apretado .letrero{margin-top:0}.apretado h3+p+.letrero,.apretado .letrero+.letrero{margin-top:6px}.apretado .letrero+p{margin-top:4px}.apretado h3~.letrero small{display:none}.apretado h3~.letrero{padding-left:8px;gap:6px}
+.grupo{font-size:20px;margin:16px 0 5px}.grupo:first-of-type{margin-top:0}
+</style></head><body>
+<script>
+/*DATOS*/
+/*ESCENA*/
+/*TRAZOS*/
+const ola='<svg class="ola" viewBox="0 0 400 22" preserveAspectRatio="none"><path d="M0 23V9C46 1 92 3 140 11S236 21 286 12 372 1 400 7V23Z" fill="#f3f9f8"/></svg>';
+/* el mismo paisaje de la página, quieto. alto: tamaño; y: posición; x: qué parte se ve */
+function paisaje(alto,y,x){return Escena.CAPAS.map(([,f,k])=>`<div class="capa" style="width:${alto*4}px;height:${alto}px;top:${y}px;left:${-(alto*4-408)*(0.12+0.88*k*x)}px">${Escena.svg(f())}</div>`).join('')}
+const letrero=(k,titulo)=>{const l=LUGARES[k];return `<a class="letrero" href="${l.url.replace(/&/g,'&amp;')}">${ico('pin')}<span><b>${titulo||l.nombre}</b><small>${l===LUGARES.rayen?'Nuestra base':l===LUGARES.barbara?'De camino a la cabaña':'A '+l.km+' km de la cabaña'}</small></span></a>`};
+const ICONOS={jueves:['auto','mirador','cabana','agua','fuego'],viernes: ['cafe', 'cascada', 'agua', 'estrella'],sabado: ['cafe', 'mirador', 'museo', 'mesa', 'mirador', 'cascada']};
+const HOR=['manana','mediodia','mediodia'];
+const hoja=(hora,sol,x,h,s,c,tope=190)=>`<section class="hojita" data-hora="${hora}"><div class="sol" style="left:${sol}px;top:${tope-86}px"></div>${paisaje(270,tope-270*.62,x)}<div class="cab"><h2>${h}</h2><p class="sub">${s}</p></div><div class="cuerpo" style="top:${tope}px">${ola}${c}</div></section>`;
+const casillas=(id,una)=>`<ul class="casillas ${una||''}">${LISTAS.find(l=>l.id===id).items.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+document.body.insertAdjacentHTML('beforeend',
+`<section class="hojita" data-hora="amanecer"><div class="sol" style="left:322px;top:338px"></div>${paisaje(425,300,0)}
+<div class="cab" style="height:auto"><h1>Año Nuevo<br>en el Queuco</h1><p class="sub">Del 31 de diciembre al 2 de enero, en Cabañas Rayen, Pitril.</p></div>
+<ul class="resumen">${DIAS.map(d=>`<li><b>${d.fecha}</b>${d.titulo}</li>`).join('')}</ul></section>`+
+DIAS.map((d,i)=>hoja(HOR[i],[306,252,320][i],.12+.12*i,d.titulo,`${d.fecha}. Máxima ${CLIMA[i][1]}°, mínima ${CLIMA[i][2]}°.`,
+ `<ol class="${d.pasos.length>5?'apretado':''}">${d.pasos.map((p,j)=>`<li class="paso"><span class="sello">${ico(ICONOS[d.id][j])}</span><div>${d.pasos.length>5&&p.l&&p.l.length===1?letrero(p.l[0],p.t):`<h3>${p.t}</h3>`}<p>${p.d}</p>${d.pasos.length>5&&p.l&&p.l.length===1?'':(p.l||[]).map(k=>letrero(k)).join('')}</div></li>`).join('')}</ol>`,d.pasos.length>5?184:190)).join('')+
+hoja('tarde',300,.6,'Para llevar','Lo que cada persona pone en su bolso.',casillas('todos','una'))+
+hoja('tarde',240,.68,'Compras','Antes de salir y en la parada del jueves.',casillas('compras','simple')+'<h3 class="grupo">En Santa Bárbara</h3>'+casillas('barbara','simple'))+
+hoja('ocaso',60,.8,'De la casa','Lo que sale de la casa.',casillas('casa','simple'),142));
+document.querySelectorAll('.hojita').forEach(h=>{Escena.pintar(h,h.dataset.hora,h.dataset.hora,0);if(h.dataset.hora==='ocaso'){h.querySelector('.cab').style.color='#fff';h.querySelector('.sol').style.background='#ffc071';h.querySelector('.sol').style.top='92px'}});
+</script></body></html>

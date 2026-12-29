@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Año Nuevo en el Queuco</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tres días en Cabañas Rayen, Alto Biobío: el plan, los mapas, la lista para marcar y juegos.">
+<meta name="claude:search" content="paseo Año Nuevo 2027 Cabañas Rayen Pitril Alto Biobío Queuco itinerario lista mapas juegos">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15383d">
+<style>
+/*FUENTES*/
+/*ESTILO*/
+</style>
+</head>
+<body>
+<div class="mundo" id="mundo" aria-hidden="true"></div>
+<canvas class="pirotecnia" id="pirotecnia" aria-hidden="true"></canvas>
+
+<main class="laminas" id="laminas">
+
+  <section class="lamina portada" id="portada" data-titulo="Portada" data-hora="amanecer" data-escena="1">
+    <div class="cielo">
+      <h1>Año Nuevo en&nbsp;el&nbsp;Queuco</h1>
+      <p class="bajada">Del 31 de diciembre al 2 de enero, en Cabañas Rayen, Pitril.</p>
+      <p class="falta" id="falta"></p>
+      <button class="boton" id="partir" type="button">Ver el paseo</button>
+    </div>
+  </section>
+
+  <section class="lamina" id="camino" data-titulo="El camino" data-hora="manana">
+    <div class="cielo"><h2>El camino</h2><p class="bajada">Unos 240 km hasta la cordillera.</p></div>
+    <div class="hoja">
+      <div class="dentro mapa-marco">
+        <div class="mapa" id="mapa">
+          <svg id="mapa-svg" aria-hidden="true"></svg>
+          <div class="pines" id="pines"></div>
+          <div class="vista fichas" role="group" aria-label="Acercar el mapa">
+            <button type="button" data-vista="todo">Todo el viaje</button>
+            <button type="button" data-vista="cerca">La zona</button>
+          </div>
+        </div>
+        <div class="mapa-lado">
+          <div class="recorrer">
+            <button class="boton chico" id="viajar" type="button">Partir</button>
+            <label class="riel"><span id="km">Kilómetro 0</span>
+              <input type="range" id="avance" min="0" max="1000" value="0" aria-label="Avanzar por el camino"></label>
+          </div>
+          <div class="lugar" id="lugar" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lamina" id="lista" data-titulo="La lista" data-hora="tarde">
+    <div class="cielo"><h2>La lista</h2><p class="bajada" id="lista-bajada">Toquen cada cosa cuando ya esté en el bolso.</p></div>
+    <div class="hoja">
+      <div class="dentro">
+        <div class="fichas" id="lista-fichas" role="tablist" aria-label="Partes de la lista"></div>
+        <div class="viajecito" id="viajecito" aria-hidden="true"></div>
+        <p class="cuenta"><strong id="cuenta"></strong> <span id="cuenta-nota"></span></p>
+        <form class="quien" id="quien" hidden><label for="mi-nombre">Tu nombre, para anotarte</label><input id="mi-nombre" maxlength="18" autocomplete="given-name" enterkeyhint="done"><button class="boton" type="submit">Listo</button></form>
+        <p class="soy" id="soy" hidden>Te anotas como <b></b> <button type="button">Cambiar</button></p>
+        <ul class="cosas" id="cosas"></ul>
+        <div class="acciones">
+          <button class="boton suave" type="button" id="solo-falta" aria-pressed="false">Ver solo lo que falta</button>
+          <button class="boton suave" type="button" id="copiar">Copiar lo que falta</button>
+          <button class="boton suave" type="button" id="borrar">Borrar marcas</button>
+        </div>
+        <p class="nota" id="lista-nota">Las marcas quedan guardadas en este teléfono. Cada persona lleva las suyas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lamina" id="datos" data-titulo="Datos útiles" data-hora="tarde">
+    <div class="cielo"><h2>Datos útiles</h2><p class="bajada">El tiempo, los cuidados y los teléfonos.</p></div>
+    <div class="hoja"><div class="dentro datos">
+      <div><h3>El tiempo</h3><div id="clima"></div><p class="nota">Pronóstico revisado el 28 de diciembre. De noche refresca: lleven abrigo.</p></div>
+      <div><h3>Cuidados</h3><dl id="consejos"></dl></div>
+      <div><h3>Emergencias</h3><ul class="fonos" id="fonos"></ul></div>
+    </div></div>
+  </section>
+
+  <section class="lamina" id="juegos" data-titulo="Juegos" data-hora="ocaso">
+    <div class="cielo"><h2>Juegos</h2><p class="bajada">Para el auto, la sobremesa y la noche.</p></div>
+    <div class="hoja"><div class="dentro">
+      <div class="fichas" id="juegos-fichas" role="tablist" aria-label="Juegos">
+        <button type="button" role="tab" data-juego="memorice">Memorice</button>
+        <button type="button" role="tab" data-juego="preguntas">Preguntas</button>
+        <button type="button" role="tab" data-juego="sorteo">¿A quién le toca?</button>
+      </div>
+      <div class="juego" id="j-memorice">
+        <p>Junten cada palabra en mapudungun con su dibujo.</p>
+        <div class="tablero" id="tablero"></div>
+        <div class="pie-juego"><p id="mem-estado" aria-live="polite"></p><button class="boton suave" type="button" id="mem-otra">Barajar de nuevo</button></div>
+      </div>
+      <div class="juego" id="j-preguntas" hidden>
+        <p>Una persona lee y el resto adivina. Toquen para ver la respuesta.</p>
+        <div class="preguntas" id="preguntas"></div>
+      </div>
+      <div class="juego" id="j-sorteo" hidden>
+        <p>Anoten los nombres y que decida la suerte.</p>
+        <form class="nombres" id="nombres-form"><label for="nombre">Nombre</label><input id="nombre" maxlength="18" autocomplete="off" enterkeyhint="done"><button class="boton suave" type="submit">Agregar</button></form>
+        <ul class="gente" id="gente"></ul>
+        <button class="boton" type="button" id="sortear">Sortear</button>
+        <ul class="tocan" id="tocan" aria-live="polite"></ul>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="lamina portada" id="medianoche" data-titulo="Medianoche" data-hora="noche" data-escena="1">
+    <div class="cielo">
+      <h2 id="mn-titulo">Falta para el 2027</h2>
+      <p class="reloj" id="reloj" role="timer"></p>
+      <p class="bajada" id="mn-texto">Toquen el cielo para encender los fuegos artificiales.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="barra" aria-label="Láminas">
+  <button type="button" id="atras" aria-label="Lámina anterior"></button>
+  <button type="button" id="abrir-indice" aria-haspopup="dialog"><span id="donde"></span></button>
+  <button type="button" id="luz" aria-label="Cambiar entre día y noche"></button>
+  <button type="button" id="adelante" aria-label="Lámina siguiente"></button>
+</nav>
+
+<dialog class="indice" id="indice" aria-label="Todas las láminas"><ol id="indice-lista"></ol><button class="boton suave" type="button" id="cerrar-indice">Cerrar</button></dialog>
+<p class="aviso" id="aviso" role="status"></p>
+
+<script>
+/*DATOS*/
+/*MAPA*/
+/*ESCENA*/
+/*APP*/
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "paseo": {
+      "casa": {
+        ".read": true,
+        "$cosa": {
+          ".write": "!data.exists() || !newData.exists()",
+          ".validate": "$cosa.matches(/^[a-z0-9-]{2,40}$/) && newData.isString() && newData.val().length > 0 && newData.val().length <= 18"
+        }
+      }
+    }
+  }
+}
