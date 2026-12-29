@@ -56,7 +56,7 @@ document.body.insertAdjacentHTML('beforeend',
 <ul class="resumen">${DIAS.map(d=>`<li><b>${d.fecha}</b>${d.titulo}</li>`).join('')}<li><a class="letrero" href="${PAGINA}">${ico('desvio')}<span><b>Página del paseo</b><small>Mapas, juegos y la lista para anotarse</small></span></a></li></ul></section>`+
 DIAS.map((d,i)=>hoja(HOR[i],[306,252,320][i],.12+.12*i,d.titulo,`${d.fecha}. Máxima ${CLIMA[i][1]}°, mínima ${CLIMA[i][2]}°.`,
  `<ol class="${d.pasos.length>5?'apretado':''}">${d.pasos.map((p,j)=>`<li class="paso"><span class="sello">${ico(ICONOS[d.id][j])}</span><div>${d.pasos.length>5&&p.l&&p.l.length===1?letrero(p.l[0],p.t):`<h3>${p.t}</h3>`}<p>${p.d}</p>${d.pasos.length>5&&p.l&&p.l.length===1?'':(p.l||[]).map(k=>letrero(k)).join('')}</div></li>`).join('')}</ol>`,d.pasos.length>5?184:190)).join('')+
-hoja('tarde',300,.6,'Para llevar','Lo que cada persona pone en su bolso.',casillas('todos','una'),142)+
+hoja('tarde',300,.6,'Para llevar','En el bolso de cada uno.',casillas('todos','una'),142)+
 hoja('tarde',240,.68,'Compras','Antes de salir y en la parada del jueves.',casillas('compras','simple')+'<h3 class="grupo">En Santa Bárbara</h3>'+casillas('barbara','simple'))+
 hoja('ocaso',60,.8,'De la casa','Lo que sale de la casa.',casillas('casa','simple'),142));
 document.querySelectorAll('.hojita').forEach(h=>{Escena.pintar(h,h.dataset.hora,h.dataset.hora,0);if(h.dataset.hora==='ocaso'){h.querySelector('.cab').style.color='#fff';h.querySelector('.sol').style.background='#ffc071';h.querySelector('.sol').style.top='92px'}});
