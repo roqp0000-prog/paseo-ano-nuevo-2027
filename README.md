@@ -4,7 +4,7 @@ Página interactiva y folleto del paseo a Cabañas Rayen, Pitril, del 31 de dici
 
 - `index.html`: la página completa en un solo archivo. Se abre con doble clic y funciona sin internet; solo los enlaces a Google Maps necesitan conexión.
 - En línea: https://roqp0000-prog.github.io/paseo-ano-nuevo-2027/
-- `Paseo-Ano-Nuevo.pdf`: el folleto para mandar por mensaje.
+- `Paseo Año Nuevo.pdf`: el folleto para mandar por mensaje.
 
 ## Cambiar algo
 

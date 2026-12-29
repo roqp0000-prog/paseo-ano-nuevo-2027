@@ -23,6 +23,6 @@ with tempfile.TemporaryDirectory() as t:
         pag.evaluate("document.fonts.ready")
         sobra = pag.evaluate("[...document.querySelectorAll('.cuerpo')].map(c=>c.scrollHeight-c.clientHeight)")
         assert max(sobra) <= 0, f"hay texto que no cabe: {sobra}"
-        pag.pdf(path=str(raiz / "Paseo-Ano-Nuevo.pdf"), prefer_css_page_size=True, print_background=True)
+        pag.pdf(path=str(raiz / "Paseo Año Nuevo.pdf"), prefer_css_page_size=True, print_background=True)
         nav.close()
-print("Paseo-Ano-Nuevo.pdf listo")
+print("Paseo Año Nuevo.pdf listo")
